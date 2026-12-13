@@ -173,16 +173,19 @@ h2 { font: 400 var(--h2)/1.05 Fraunces, Georgia, serif; font-variation-settings:
 /* Stickers de inspiración (dress code): dos encimados arriba, tres juntos abajo; en compu, a los costados */
 .dress .stk--i1 { --w: clamp(78px, 23vw, 200px); top: max(3svh, 12px); left: -2vw; }
 .dress .stk--i2 { --w: clamp(74px, 22vw, 200px); top: max(9svh, 44px); left: 17vw; z-index: 1; }
-.dress .stk--i3 { --w: clamp(80px, 24vw, 200px); bottom: 3svh; left: 5vw; }
+.dress .stk--i3 { --w: clamp(80px, 24vw, 200px); bottom: 3svh; left: 5vw; z-index: 3; }
 .dress .stk--i4 { --w: clamp(84px, 25vw, 200px); bottom: 6svh; left: 37.5vw; z-index: 2; }
 .dress .stk--i5 { --w: clamp(80px, 24vw, 200px); bottom: 2svh; right: 5vw; z-index: 1; }
 .dress .stk--i6 { display: none; }
-.dress .stk--i3 figcaption { top: auto; bottom: calc(100% + 12px); rotate: -3deg; }
+.dress .stk--i3 figcaption { top: auto; bottom: calc(100% + 10px); rotate: -4deg; line-height: .9; text-align: left; }
+.dress .stk--i3 figcaption span { display: block; }
 @media (min-width: 1024px) {
   .dress .stk--e { --w: clamp(120px, 14vw, 210px); top: 9svh; right: 8vw; }
   .dress .stk--i1 { --w: clamp(110px, 13vw, 190px); top: 8svh; left: 6vw; }
   .dress .stk--i2 { --w: clamp(110px, 13vw, 190px); top: 22svh; left: 14vw; }
   .dress .stk--i3 { --w: clamp(110px, 13vw, 190px); bottom: 7svh; left: 4vw; }
+  .dress .stk--i3 figcaption { top: calc(100% + 8px); bottom: auto; rotate: 2deg; }
+  .dress .stk--i3 figcaption span { display: inline; }
   .dress .stk--i6 { display: block; --w: clamp(110px, 13vw, 190px); bottom: 13svh; left: 15vw; z-index: 1; }
   .dress .stk--i4 { --w: clamp(110px, 13vw, 190px); bottom: 11svh; left: auto; right: 15vw; }
   .dress .stk--i5 { --w: clamp(110px, 13vw, 190px); bottom: 5svh; right: 4vw; z-index: 3; }

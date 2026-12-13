@@ -73,7 +73,8 @@
       s.style.setProperty('--py', `${(p * +s.dataset.depth).toFixed(1)}px`);
     }
   };
-  if (!reduced) { addEventListener('scroll', () => { if (!praf) praf = requestAnimationFrame(parallax); }, { passive: true }); parallax(); }
+  // capture: también escucha el scroll del contenedor de pantallas (no sólo el de la ventana)
+  if (!reduced) { addEventListener('scroll', () => { if (!praf) praf = requestAnimationFrame(parallax); }, { passive: true, capture: true }); parallax(); }
 
   /* ── Cuenta regresiva (los números caen al cambiar) ── */
   const units = { d: $('[data-u="d"]'), h: $('[data-u="h"]'), m: $('[data-u="m"]'), s: $('[data-u="s"]') };
@@ -90,6 +91,34 @@
     }
   };
   timer = setInterval(tick, 1000); tick();
+
+  /* ── Una sección por gesto: rueda del mouse y teclado (en el celular alcanza con el CSS) ── */
+  const scroller = $('main'), screens = [...scroller.children];
+  const snapping = () => getComputedStyle(scroller).scrollSnapType.startsWith('y');
+  let target = 0, wentAt = -1e4, acc = 0, gesture = false, quietT;
+  const here = () => (performance.now() - wentAt < 800 ? target : Math.round(scroller.scrollTop / scroller.clientHeight));
+  const go = (i) => {
+    target = Math.max(0, Math.min(screens.length - 1, i)); wentAt = performance.now();
+    scroller.scrollTo({ top: screens[target].offsetTop, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  scroller.addEventListener('wheel', (e) => {
+    if (!snapping() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const log = e.target.closest('.wa__log');  // el chat scrollea solo hasta sus bordes
+    if (log && (e.deltaY < 0 ? log.scrollTop > 0 : log.scrollTop + log.clientHeight < log.scrollHeight - 1)) return;
+    e.preventDefault();
+    clearTimeout(quietT); quietT = setTimeout(() => { gesture = false; acc = 0; }, 200);
+    if (gesture) return;  // la inercia del trackpad no salta dos secciones
+    acc += e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+    if (Math.abs(acc) >= 30) { gesture = true; go(here() + Math.sign(acc)); acc = 0; }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (!snapping() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest('input, textarea, select, dialog, [contenteditable]')) return;
+    if (e.key === ' ' && e.target.closest('button, a')) return;
+    const d = { PageDown: 1, ArrowDown: 1, PageUp: -1, ArrowUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); return go(e.key === 'Home' ? 0 : screens.length - 1); }
+    if (d) { e.preventDefault(); go(here() + d); }
+  });
 
   /* ── Aviso flotante ── */
   const toastEl = $('[data-toast]'); let toastT;
@@ -175,8 +204,8 @@
     log.innerHTML = '';
     const prev = (() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })();
     if (prev && prev.nombre) await say(`Ya tenemos tu respuesta, ${esc(prev.nombre.split(' ')[0])}. Si cambió algo, contestá de nuevo y listo.`);
-    else await say('¡Hola! Qué bueno que entraste.');
-    await say('Para arrancar, ¿cómo te llamás? <b>Nombre y apellido</b>, así no hay dudas.');
+    else await say('¡Buenas! Sí, es en serio: nos casamos.');
+    await say('Primero lo primero: ¿quién sos? <b>Nombre y apellido</b>, porfa.');
 
     let nombre;
     for (;;) {

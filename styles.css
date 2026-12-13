@@ -291,5 +291,13 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
   .day .lead { line-height: 1.4; }
 }
 
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Una pantalla por sección: el contenido se desliza dentro de <main> y frena en cada sección.
+   Al no scrollear la página, la barra del navegador del celular no se esconde y cada sección mide justo lo visible.
+   En pantallas muy bajas (celular acostado) vuelve al scroll común. */
+@media (min-height: 540px) {
+  html, body { height: 100%; overflow: hidden; }
+  main { height: 100dvh; overflow-y: auto; overflow-x: clip; scroll-snap-type: y mandatory; overscroll-behavior-y: contain; scrollbar-color: var(--rojo) var(--papel); }
+  main > [class] { height: 100%; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+}
+@media (prefers-reduced-motion: no-preference) { html, main { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; } }

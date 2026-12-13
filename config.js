@@ -23,7 +23,6 @@ window.BODA = {
 
   dressCode: {
     titulo: 'Formal',
-    texto: 'Traje y corbata, vestido largo o corto bien elegante.',
     regla: 'Una sola regla: el blanco es de la novia.',
   },
 

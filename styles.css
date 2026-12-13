@@ -257,10 +257,9 @@ h2 { font: 400 var(--h2)/1.05 Fraunces, Georgia, serif; font-variation-settings:
 @media (hover: hover) { .sheet__x:hover { background: var(--hueso); } }
 .accounts { display: grid; gap: 12px; text-align: left; }
 @media (min-width: 700px) {
-  .sheet { width: min(720px, calc(100% - 48px)); margin: auto; border-radius: 22px; box-shadow: 0 30px 60px -24px rgba(42, 10, 16, .55); }
+  .sheet { width: min(540px, calc(100% - 48px)); margin: auto; border-radius: 22px; box-shadow: 0 30px 60px -24px rgba(42, 10, 16, .55); }
   .sheet__in { padding: 34px 32px 30px; }
   .sheet__in::before { display: none; }
-  .accounts { grid-template-columns: 1fr 1fr; }
 }
 .motion .sheet[open] { animation: sheet-in 460ms var(--ease); }
 .motion .sheet[open]::backdrop { animation: sheet-fade 300ms ease-out; }
@@ -277,6 +276,11 @@ h2 { font: 400 var(--h2)/1.05 Fraunces, Georgia, serif; font-variation-settings:
 .copy { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--bordo); border-radius: 999px; background: none; color: var(--bordo); cursor: pointer; font-size: 11px; }
 .copy.is-done { background: var(--bordo); color: var(--hueso); }
 @media (hover: hover) { .copy:hover { background: var(--bordo); color: var(--hueso); } }
+/* Celular: la etiqueta arriba para que el CBU entre entero en una línea */
+@media (max-width: 520px) {
+  .acc__row { grid-template-columns: 1fr auto; grid-template-areas: "k b" "v b"; row-gap: 2px; padding: 8px 0; }
+  .acc__k { grid-area: k; } .acc__v { grid-area: v; white-space: nowrap; } .acc__row .copy { grid-area: b; }
+}
 .gifts .stk--d { --w: clamp(80px, 22vw, 180px); top: max(3svh, 14px); left: clamp(-10px, -1vw, 0px); --d: 200ms; }
 @media (min-width: 1024px) { .gifts .stk--d { top: 20svh; left: 11vw; } }
 

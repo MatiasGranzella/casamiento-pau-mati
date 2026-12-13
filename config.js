@@ -34,8 +34,8 @@ window.BODA = {
   // Cuentas para regalos: dos cuentas de los dos, una en pesos y otra en dólares.
   // Mientras diga A CONFIRMAR, el botón de copiar no aparece.
   cuentas: [
-    { moneda: 'Pesos', titular: 'A CONFIRMAR', banco: 'A CONFIRMAR', cbu: 'A CONFIRMAR', alias: 'A CONFIRMAR' },
-    { moneda: 'Dólares', titular: 'A CONFIRMAR', banco: 'A CONFIRMAR', cbu: 'A CONFIRMAR', alias: 'A CONFIRMAR' },
+    { moneda: 'Pesos', titular: 'Granzella Matias Fed', banco: 'BBVA Francés', cbu: '0170101840000008106050', alias: 'matias.granzella.bv' },
+    { moneda: 'Dólares', titular: 'Granzella Matias Fed', banco: 'BBVA Francés', cbu: '0170101844000062879114', alias: 'matiasfg.bv.usd' },
   ],
 
 };

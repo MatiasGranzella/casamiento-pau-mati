@@ -88,21 +88,27 @@
   /* ── Una sección por gesto: rueda del mouse y teclado (en el celular alcanza con el CSS) ── */
   const scroller = $('main'), screens = [...scroller.children];
   const snapping = () => getComputedStyle(scroller).scrollSnapType.startsWith('y');
-  let target = 0, wentAt = -1e4, acc = 0, gesture = false, quietT;
+  let target = 0, wentAt = -1e4, lockUntil = 0, lastT = 0, hist = [];
   const here = () => (performance.now() - wentAt < 800 ? target : Math.round(scroller.scrollTop / scroller.clientHeight));
   const go = (i) => {
     target = Math.max(0, Math.min(screens.length - 1, i)); wentAt = performance.now();
     scroller.scrollTo({ top: screens[target].offsetTop, behavior: reduced ? 'auto' : 'smooth' });
   };
+  /* Rueda: cada intención nueva avanza una sección. La inercia del trackpad (eventos que se van apagando)
+     no cuenta; un gesto nuevo se reconoce por una pausa o porque el movimiento vuelve a crecer. */
   scroller.addEventListener('wheel', (e) => {
     if (!snapping() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const log = e.target.closest('.wa__log');  // el chat scrollea solo hasta sus bordes
     if (log && (e.deltaY < 0 ? log.scrollTop > 0 : log.scrollTop + log.clientHeight < log.scrollHeight - 1)) return;
     e.preventDefault();
-    clearTimeout(quietT); quietT = setTimeout(() => { gesture = false; acc = 0; }, 200);
-    if (gesture) return;  // la inercia del trackpad no salta dos secciones
-    acc += e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
-    if (Math.abs(acc) >= 30) { gesture = true; go(here() + Math.sign(acc)); acc = 0; }
+    const now = performance.now(), d = e.deltaMode ? e.deltaY * 40 : e.deltaY, a = Math.abs(d), gap = now - lastT;
+    lastT = now;
+    if (gap > 180) hist = [];
+    const avg = hist.length ? hist.reduce((s, v) => s + v, 0) / hist.length : 0, prev = hist[hist.length - 1];
+    hist.push(a); if (hist.length > 4) hist.shift();
+    if (a < 1 || now < lockUntil) return;
+    const fresh = !avg || a > avg * 2 + 6 || (a >= 100 && a === prev);
+    if (fresh) { lockUntil = now + 280; go(here() + Math.sign(d)); }
   }, { passive: false });
   addEventListener('keydown', (e) => {
     if (!snapping() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;

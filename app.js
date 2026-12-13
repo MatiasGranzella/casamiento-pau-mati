@@ -50,9 +50,6 @@
     svg.innerHTML = groups.map(([t, ps, cls]) => { let j = 0; return `<g transform="${t}"${cls ? ` class="${cls}"` : ''}>${ps.map((d) => `<path d="${d}" pathLength="1" style="--i:${cls ? j++ : i++}"/>`).join('')}</g>`; }).join('');
   };
   $$('svg[data-ill]').forEach(drawIll);
-  // Índices para escalonar las lamparitas y el trazo de la acuarela
-  $$('.vivero__ink .bulbs circle').forEach((c, i) => c.style.setProperty('--i', i));
-  $$('.vivero__ink .ink path').forEach((p, i) => p.style.setProperty('--i', i));
 
   /* ── Aparición al entrar en pantalla ── */
   const reveal = (els, opts = { threshold: 0.25 }) => {

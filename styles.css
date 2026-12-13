@@ -151,22 +151,10 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 
 /* 2 · Fecha y lugar */
 .day { background: var(--hueso); gap: clamp(6px, 1.2svh, 16px); }
-.vivero { height: clamp(120px, 22svh, 300px); aspect-ratio: 5 / 3; max-width: 100%; margin-bottom: clamp(0px, 1svh, 10px); }
-.vivero__wash, .vivero__ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-.vivero__ink { fill: none; stroke: var(--bordo); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.vivero__ink .thin { stroke-width: .7; }
-.vivero__ink .bulbs { fill: var(--rojo); stroke: none; }
-.vivero .stk--c { --w: clamp(62px, 17vw, 124px); top: -2%; left: -3%; z-index: 2; --d: 900ms; }
-.vivero .stk--c img { aspect-ratio: 1; }
-.vivero .stk--c figcaption { font-size: clamp(19px, 4.8vw, 26px); }
+.vivero { width: min(100%, clamp(200px, 42svh, 500px)); height: auto; margin-bottom: clamp(0px, 1svh, 10px); filter: drop-shadow(0 0 var(--bordo)); }
 @property --m { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
-.motion .vivero__wash { --m: 0%; -webkit-mask-image: radial-gradient(ellipse at 50% 58%, #000 var(--m), transparent calc(var(--m) + 30%)); mask-image: radial-gradient(ellipse at 50% 58%, #000 var(--m), transparent calc(var(--m) + 30%)); transition: --m 2200ms cubic-bezier(.3, .1, .2, 1); }
-.motion .vivero.is-in .vivero__wash { --m: 130%; }
-.motion .vivero__ink path { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; transition: stroke-dashoffset 1600ms var(--ease) calc(500ms + var(--i, 0) * 70ms); }
-.motion .vivero.is-in .vivero__ink path { stroke-dashoffset: 0; }
-.motion .vivero__ink .bulbs circle { opacity: 0; }
-.motion .vivero.is-in .vivero__ink .bulbs circle { animation: bulb 2.6s ease-in-out calc(1500ms + var(--i, 0) * 90ms) infinite; }
-@keyframes bulb { 0% { opacity: 0; } 20%, 70% { opacity: 1; } 85% { opacity: .45; } 100% { opacity: 1; } }
+.motion .vivero { --m: 0%; -webkit-mask-image: radial-gradient(ellipse at 50% 65%, #000 var(--m), transparent calc(var(--m) + 30%)); mask-image: radial-gradient(ellipse at 50% 65%, #000 var(--m), transparent calc(var(--m) + 30%)); transition: --m 2200ms cubic-bezier(.3, .1, .2, 1); }
+.motion .vivero.is-in { --m: 130%; }
 .place { display: grid; gap: 2px; }
 .place b { font: italic clamp(22px, 3.4svh, 30px)/1.15 Mazius, serif; color: var(--rojo); font-weight: 400; }
 .place span { color: var(--suave); font-size: 15px; }
@@ -183,7 +171,7 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 .dress .lead { color: var(--bordo); }
 .note { font: italic 20px/1.3 Mazius, serif; color: var(--rojo); max-width: 30ch; }
 .dress .stk--e { --w: clamp(86px, 24vw, 210px); top: max(3svh, 14px); right: clamp(-10px, -1vw, 0px); --d: 200ms; }
-@media (min-width: 1024px) { .vivero { height: clamp(150px, 34svh, 380px); } }
+@media (min-width: 1024px) { .vivero { width: min(100%, clamp(250px, 56svh, 630px)); } }
 @media (min-width: 1024px) { .dress .stk--e { top: 22svh; right: 11vw; } }
 
 /* 4 · Confirmación: un chat como WhatsApp */

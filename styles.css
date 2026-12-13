@@ -177,7 +177,7 @@ h2 { font: 400 var(--h2)/1.05 Fraunces, Georgia, serif; font-variation-settings:
 .dress .stk--i4 { --w: clamp(84px, 25vw, 200px); bottom: 6svh; left: 37.5vw; z-index: 2; }
 .dress .stk--i5 { --w: clamp(80px, 24vw, 200px); bottom: 2svh; right: 5vw; z-index: 1; }
 .dress .stk--i6 { display: none; }
-.dress .stk--i4 figcaption { top: auto; bottom: calc(100% + 12px); }
+.dress .stk--i3 figcaption { top: auto; bottom: calc(100% + 12px); rotate: -3deg; }
 @media (min-width: 1024px) {
   .dress .stk--e { --w: clamp(120px, 14vw, 210px); top: 9svh; right: 8vw; }
   .dress .stk--i1 { --w: clamp(110px, 13vw, 190px); top: 8svh; left: 6vw; }

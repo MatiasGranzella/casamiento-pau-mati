@@ -13,19 +13,12 @@
   $('[data-maps]').href = L.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`;
   if (C.rsvp.fechaLimite) { const d = $('[data-deadline]'); d.textContent = `Confirmá antes del ${C.rsvp.fechaLimite}.`; d.hidden = false; }
 
-  /* ── Agregar al calendario: Apple (iPhone, iPad, Mac) baja el .ics; el resto va a Google Calendar ── */
+  /* ── Agregar a Google Calendar: abre el evento ya cargado ── */
   const start = new Date(C.fecha), end = new Date(start.getTime() + C.duracionHoras * 3600e3);
   const z = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const title = `Casamiento ${C.novios}`;
   const cal = $('[data-cal]');
   cal.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${z(start)}/${z(end)}&location=${encodeURIComponent(where)}`;
-  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) cal.addEventListener('click', (e) => {
-    e.preventDefault();
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PauMati//Casamiento//ES', 'BEGIN:VEVENT', `UID:casamiento-${z(start)}@paumati`, `DTSTAMP:${z(new Date())}`,
-      `DTSTART:${z(start)}`, `DTEND:${z(end)}`, `SUMMARY:${title}`, `LOCATION:${where}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'casamiento-pau-y-mati.ics' });
-    document.body.append(a); a.click(); a.remove();
-  });
 
   /* ── Ilustraciones de línea (trazo a mano, se dibujan al entrar) ── */
   const COUPE = ['M13 39C27 31 92 30 107 37', 'M12 40C30 47 90 47 108 36', 'M13 41C17 63 41 74 59 75C78 75 101 63 106 39', 'M24 50C42 56 80 56 97 48',

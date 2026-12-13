@@ -11,7 +11,6 @@
   const L = C.lugar;
   const where = L.nombre + (L.direccion ? ', ' + L.direccion : '');
   $('[data-maps]').href = L.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`;
-  $('[data-addr]').textContent = L.direccion || 'Dirección a confirmar';
   if (C.rsvp.fechaLimite) $('[data-deadline]').textContent = `Confirmá antes del ${C.rsvp.fechaLimite}, así armamos las mesas.`;
 
   /* ── Agregar al calendario: Apple (iPhone, iPad, Mac) baja el .ics; el resto va a Google Calendar ── */

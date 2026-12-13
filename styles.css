@@ -262,11 +262,14 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 
 /* 6 · Cierre */
 .close { position: relative; overflow: clip; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.8svh, 20px); padding: calc(var(--sp) + var(--edge) * .5) var(--pad) calc(var(--sp) + env(safe-area-inset-bottom)); background: var(--bordo); color: var(--hueso); text-align: center; }
-.close__pics { position: relative; height: clamp(210px, 44svh, 500px); aspect-ratio: 1.05; max-width: 100%; margin-bottom: clamp(16px, 3svh, 34px); }
+.close__pics { position: relative; height: clamp(220px, 46svh, 520px); aspect-ratio: 1.1; max-width: 100%; margin-bottom: clamp(16px, 3svh, 34px); }
 .close .stk { color: var(--bordo); }
-.close .stk--big { width: 64%; left: 6%; top: 2%; }
-.close .stk--small { width: 40%; right: 2%; bottom: 14%; }
-.close .stk--small figcaption { color: var(--rosa); }
+.close .stk--big { width: 50%; left: 25%; top: 6%; z-index: 2; }
+.close .stk--c1 { width: 33%; left: 0; top: 0; }
+.close .stk--c2 { width: 33%; right: 0; top: 3%; }
+.close .stk--c3 { width: 34%; right: 3%; bottom: 6%; z-index: 3; }
+.close .stk figcaption { color: var(--rosa); }
+.close .stk--c2 figcaption { top: auto; bottom: calc(100% + 6px); }
 .close__pm { font-size: clamp(30px, min(9vw, 5.6svh), 60px); color: var(--rosa); }
 .close__date { font: 500 clamp(18px, 2.6svh, 24px)/1 Sprat, sans-serif; color: var(--rosa); margin-top: 4px; letter-spacing: .14em; }
 

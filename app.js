@@ -96,7 +96,7 @@
 
   /* ── Aviso flotante ── */
   const toastEl = $('[data-toast]'); let toastT;
-  const toast = (msg) => { toastEl.textContent = msg; toastEl.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 1800); };
+  const toast = (msg) => { (document.querySelector('dialog[open]') || document.body).append(toastEl); toastEl.textContent = msg; toastEl.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 1800); };
 
   /* ── 4 · Confirmación: un chat con Pau & Mati ── */
   const log = $('[data-log]'), quick = $('[data-quick]'), bar = $('[data-bar]'), inp = $('#wa-in'), skipB = $('[data-skip]'), st = $('[data-st]'), inLabel = $('[data-in-label]');
@@ -272,12 +272,9 @@
     const meta = [a.titular, a.banco].filter((v) => !pending(v)).map(esc).join(' · ');
     return `<article class="acc"><h3>${esc(a.quien)}</h3><p class="acc__meta${meta ? '' : ' is-pending'}">${meta || 'Titular y banco a confirmar'}</p>${row('CBU', a.cbu, true)}${row('Alias', a.alias, true)}</article>`;
   }).join('');
-  const shut = (el, s) => { el.classList.toggle('shut', s); el.inert = s; };
-  const giftsBtn = $('[data-gifts]'), accFold = $('#accounts');
-  giftsBtn.addEventListener('click', () => {
-    const open = accFold.classList.contains('shut');
-    shut(accFold, !open); giftsBtn.setAttribute('aria-expanded', String(open)); giftsBtn.textContent = open ? 'Ocultar datos' : 'Ver datos';
-  });
+  const sheet = $('#accounts');
+  $('[data-gifts]').addEventListener('click', () => sheet.showModal());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('[data-close]')) sheet.close(); });
   const copyText = async (t) => {
     try { await navigator.clipboard.writeText(t); return true; } catch {
       const ta = Object.assign(document.createElement('textarea'), { value: t }); ta.style.position = 'fixed'; ta.style.opacity = '0';

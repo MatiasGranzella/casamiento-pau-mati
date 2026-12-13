@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Gloock: "Pau & Mati" · Reenie Beanie: notas a mano de los stickers (Google Fonts, OFL) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=18">
 <script>
   (function (d) {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
@@ -119,8 +119,14 @@
   <svg class="ill icon" data-ill="gift" aria-hidden="true" style="--sw:2"></svg>
   <h2 id="gifts-h" class="t t-gifts rv">Regalos</h2>
   <p class="lead rv">Lo más lindo es que estés. Si además querés hacernos un regalo, te dejamos nuestros datos.</p>
-  <button class="btn btn--line rv" type="button" data-gifts aria-expanded="false" aria-controls="accounts">Ver datos</button>
-  <div class="fold shut" id="accounts" inert><div><div class="accounts" data-accounts></div></div></div>
+  <button class="btn btn--line rv" type="button" data-gifts aria-haspopup="dialog" aria-controls="accounts">Ver datos</button>
+  <dialog class="sheet" id="accounts" aria-labelledby="acc-h">
+    <div class="sheet__in">
+      <button class="sheet__x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h3 id="acc-h" class="sheet__h">Nuestros datos</h3>
+      <div class="accounts" data-accounts></div>
+    </div>
+  </dialog>
 </section>
 
 <!-- ───────────── 6 · CIERRE ───────────── -->
@@ -140,6 +146,6 @@
 <div class="toast-msg" role="status" aria-live="polite" data-toast></div>
 
 <script src="config.js?v=4"></script>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

@@ -32,10 +32,11 @@ window.BODA = {
     endpoint: '',
   },
 
-  // Cuentas para regalos. Mientras diga A CONFIRMAR, el botón de copiar no aparece.
+  // Cuentas para regalos: dos cuentas de los dos, una en pesos y otra en dólares.
+  // Mientras diga A CONFIRMAR, el botón de copiar no aparece.
   cuentas: [
-    { quien: 'Pau', titular: 'A CONFIRMAR', banco: 'A CONFIRMAR', cbu: 'A CONFIRMAR', alias: 'A CONFIRMAR' },
-    { quien: 'Mati', titular: 'A CONFIRMAR', banco: 'A CONFIRMAR', cbu: 'A CONFIRMAR', alias: 'A CONFIRMAR' },
+    { moneda: 'Pesos', titular: 'A CONFIRMAR', banco: 'A CONFIRMAR', cbu: 'A CONFIRMAR', alias: 'A CONFIRMAR' },
+    { moneda: 'Dólares', titular: 'A CONFIRMAR', banco: 'A CONFIRMAR', cbu: 'A CONFIRMAR', alias: 'A CONFIRMAR' },
   ],
 
 };

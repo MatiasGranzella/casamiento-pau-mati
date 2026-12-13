@@ -268,9 +268,9 @@
 
   /* ── 5 · Regalos: CBU y alias para copiar ── */
   $('[data-accounts]').innerHTML = C.cuentas.map((a) => {
-    const row = (k, v, copy) => `<div class="acc__row"><span class="acc__k">${k}</span><span class="acc__v${pending(v) ? ' is-pending' : ''}">${pending(v) ? 'A confirmar' : esc(v)}</span>${copy && !pending(v) ? `<button class="copy" type="button" data-copy="${esc(v)}" data-what="${k} de ${esc(a.quien)}">Copiar</button>` : ''}</div>`;
+    const row = (k, v, copy) => `<div class="acc__row"><span class="acc__k">${k}</span><span class="acc__v${pending(v) ? ' is-pending' : ''}">${pending(v) ? 'A confirmar' : esc(v)}</span>${copy && !pending(v) ? `<button class="copy" type="button" data-copy="${esc(v)}" data-what="${k} en ${esc(a.moneda.toLowerCase())}">Copiar</button>` : ''}</div>`;
     const meta = [a.titular, a.banco].filter((v) => !pending(v)).map(esc).join(' · ');
-    return `<article class="acc"><h3>${esc(a.quien)}</h3><p class="acc__meta${meta ? '' : ' is-pending'}">${meta || 'Titular y banco a confirmar'}</p>${row('CBU', a.cbu, true)}${row('Alias', a.alias, true)}</article>`;
+    return `<article class="acc"><h3>${esc(a.moneda)}</h3><p class="acc__meta${meta ? '' : ' is-pending'}">${meta || 'Titular y banco a confirmar'}</p>${row('CBU', a.cbu, true)}${row('Alias', a.alias, true)}</article>`;
   }).join('');
   const sheet = $('#accounts');
   $('[data-gifts]').addEventListener('click', () => sheet.showModal());

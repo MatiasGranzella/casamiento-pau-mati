@@ -7,7 +7,7 @@ Es una página estática: HTML, CSS y JS, sin instalar nada. Todos los datos est
 Lo que dice `A CONFIRMAR`:
 - `lugar.direccion`: la dirección exacta del Espacio Mendoza – El Vivero. Opcionalmente, `mapsUrl` y `wazeUrl` con los links exactos.
 - `rsvp.fechaLimite`: hasta cuándo se puede confirmar (ej: `'1 de marzo'`).
-- `cuentas`: titular, banco, CBU y alias de cada uno. El botón **Copiar** aparece solo cuando hay un dato real.
+- `cuentas`: las dos cuentas compartidas (pesos y dólares): titular, banco, CBU y alias. El botón **Copiar** aparece solo cuando hay un dato real.
 - `dressCode`: el título (Formal) y la "regla" del blanco, que es una propuesta: cambiala o borrala.
 
 ## 2. Un solo link para todos

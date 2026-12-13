@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Gloock: "Pau & Mati" · Reenie Beanie: notas a mano de los stickers (Google Fonts, OFL) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 <script>
   (function (d) {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
@@ -41,7 +41,6 @@
     <div class="rule" aria-hidden="true"><i></i><svg viewBox="-10 -10 20 20"><path d="M0-9Q1.6-1.6 9 0Q1.6 1.6 0 9Q-1.6 1.6-9 0Q-1.6-1.6 0-9Z"/></svg><i></i></div>
     <p class="hero__when">Sábado 3 de abril · <span data-c="horaTexto">17:30</span> h</p>
     <p class="hero__where" data-c="lugar.nombre">Espacio Mendoza – El Vivero</p>
-    <a class="btn btn--bordo" href="#rsvp">Confirmar asistencia</a>
   </div>
   <a class="down" href="#el-dia" aria-label="Ver la fecha y el lugar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
@@ -94,7 +93,7 @@
 <section id="rsvp" class="sec rsvp edge" aria-labelledby="rsvp-h">
   <div class="rsvp__in">
     <h2 id="rsvp-h" class="t t-rsvp rv"><em>Confirmá</em> <span class="t__k">tu asistencia</span></h2>
-    <p class="lead rv" data-deadline>Cuanto antes, mejor: así armamos las mesas.</p>
+    <p class="lead rv" data-deadline hidden></p>
     <div class="wa rv">
       <div class="wa__head">
         <img class="wa__av" src="img/foto-06.webp" width="900" height="1200" alt="" loading="lazy">
@@ -138,10 +137,9 @@
 </section>
 </main>
 
-<a class="pill is-hidden" href="#rsvp">Confirmar asistencia</a>
 <div class="toast-msg" role="status" aria-live="polite" data-toast></div>
 
 <script src="config.js?v=4"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

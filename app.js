@@ -11,7 +11,7 @@
   const L = C.lugar;
   const where = L.nombre + (L.direccion ? ', ' + L.direccion : '');
   $('[data-maps]').href = L.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`;
-  if (C.rsvp.fechaLimite) $('[data-deadline]').textContent = `Confirmá antes del ${C.rsvp.fechaLimite}, así armamos las mesas.`;
+  if (C.rsvp.fechaLimite) { const d = $('[data-deadline]'); d.textContent = `Confirmá antes del ${C.rsvp.fechaLimite}.`; d.hidden = false; }
 
   /* ── Agregar al calendario: Apple (iPhone, iPad, Mac) baja el .ics; el resto va a Google Calendar ── */
   const start = new Date(C.fecha), end = new Date(start.getTime() + C.duracionHoras * 3600e3);
@@ -93,12 +93,6 @@
     }
   };
   timer = setInterval(tick, 1000); tick();
-
-  /* ── Pastilla "Confirmar" (celular): aparece después de la portada y se va al llegar a la confirmación ── */
-  const pill = $('.pill'), hero = $('.hero'), rsvp = $('#rsvp');
-  let raf = 0;
-  const pillCheck = () => { raf = 0; const past = hero.getBoundingClientRect().bottom < innerHeight * .4, before = rsvp.getBoundingClientRect().top > innerHeight * .75; pill.classList.toggle('is-hidden', !(past && before)); };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pillCheck); }, { passive: true }); pillCheck();
 
   /* ── Aviso flotante ── */
   const toastEl = $('[data-toast]'); let toastT;

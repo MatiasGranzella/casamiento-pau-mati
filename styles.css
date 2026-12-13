@@ -33,7 +33,7 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; border-radius: 3px; }
 :is(.rsvp, .close) :focus-visible { outline-color: var(--rosa); }
 .rsvp .wa :focus-visible { outline-color: var(--rojo); }
-.lbl, .btn, .count__u span, .hero__when, .hero__where, .pill, .link, .acc__k, .copy, .close__date { font: 500 13px/1.2 Ronzino, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.lbl, .btn, .count__u span, .hero__when, .hero__where, .link, .acc__k, .copy, .close__date { font: 500 13px/1.2 Ronzino, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
 .script { font-family: Monsieur, cursive; font-weight: 400; line-height: 1.1; }
 .pm { font-family: var(--pm); font-weight: var(--pm-w); letter-spacing: var(--pm-ls); text-transform: uppercase; line-height: 1; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -273,14 +273,6 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 .close__pm { font-size: clamp(30px, min(9vw, 5.6svh), 60px); color: var(--rosa); }
 .close__date { font: 500 clamp(18px, 2.6svh, 24px)/1 Sprat, sans-serif; color: var(--rosa); margin-top: 4px; letter-spacing: .14em; }
 
-/* Pastilla fija (celular): aparece después de la portada, se va en la confirmación */
-.pill { display: none; }
-@media (max-width: 1023px) {
-  .pill { position: fixed; z-index: 20; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); width: min(400px, calc(100% - 40px)); min-height: 54px; display: grid; place-items: center; border-radius: 999px; background: var(--bordo); color: var(--hueso); text-decoration: none;
-    box-shadow: 0 10px 24px -12px rgba(42, 10, 16, .6); transform: translateX(-50%); transition: transform 500ms var(--ease), opacity 300ms linear; }
-  .pill.is-hidden { transform: translate(-50%, 150%); opacity: 0; pointer-events: none; }
-  .day, .dress, .gifts { padding-bottom: calc(var(--sp) + 64px); }
-}
 
 .toast-msg { position: fixed; z-index: 30; left: 50%; top: 18px; transform: translate(-50%, -160%); padding: 12px 20px; border-radius: 999px; background: var(--tinta); color: var(--hueso); font-size: 15px; opacity: 0; visibility: hidden;
   transition: transform 400ms var(--ease), opacity 200ms linear, visibility 0s linear 400ms; }

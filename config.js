@@ -23,7 +23,6 @@ window.BODA = {
 
   dressCode: {
     titulo: 'Formal',
-    regla: 'Una sola regla: el blanco es de la novia.',
   },
 
   rsvp: {

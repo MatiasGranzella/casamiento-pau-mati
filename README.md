@@ -38,5 +38,5 @@ Si algún día cambia el dominio, actualizá `og:image` y `og:url` en `index.htm
 | `config.js` | **los datos** |
 | `apps-script.gs` | código para la planilla de Google |
 | `img/` | fotos (sin metadatos de ubicación) |
-| `fonts/` | Sprat, Mazius Display, Ronzino (Collletttivo) y Monsieur La Doulaise (Google Fonts), todas libres |
+| `fonts/` | Sprat, Ronzino (Collletttivo) y Monsieur La Doulaise, todas libres. Fraunces, Gloock y Reenie Beanie vienen de Google Fonts |
 | `og.jpg` | imagen para compartir |

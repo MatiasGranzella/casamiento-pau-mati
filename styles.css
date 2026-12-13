@@ -1,8 +1,6 @@
 /* ============ Fuentes ============ */
 @font-face { font-family: Sprat; src: url(fonts/Sprat-CondensedBlack.woff2) format("woff2"); font-weight: 900; font-display: swap; }
 @font-face { font-family: Sprat; src: url(fonts/Sprat-CondensedMedium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: Mazius; src: url(fonts/MaziusDisplay-Regular.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Mazius; font-style: italic; src: url(fonts/MaziusDisplay-Extraitalic.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Ronzino; src: url(fonts/Ronzino-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Ronzino; src: url(fonts/Ronzino-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Monsieur; src: url(fonts/MonsieurLaDoulaise-Regular.ttf) format("truetype"); font-display: swap; }
@@ -40,17 +38,17 @@ button { font: inherit; color: inherit; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 50; padding: 12px 16px; background: var(--hueso); color: var(--bordo); border-radius: 8px; }
 .skip:focus { top: 12px; }
 
-h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font: 400 var(--h2)/1.05 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.015em; text-wrap: balance; }
 .lead { max-width: 34ch; color: var(--suave); text-wrap: pretty; }
 
 /* Títulos: una palabra grande y un acompañante chico, cada sección con su mezcla */
 .t { display: grid; justify-items: center; font-weight: 400; line-height: .9; }
 .t__k { display: block; }
 .t-day .t__k { font: 900 clamp(18px, 2.8svh, 28px)/1 Sprat, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--rojo); margin-bottom: .2em; }
-.t-day em { font: italic clamp(48px, min(14vw, 8svh), 150px)/.9 Mazius, serif; letter-spacing: -.035em; padding: 0 .1em .08em; }
-.t-dress .t__k { font: italic clamp(28px, min(8vw, 4.6svh), 52px)/1 Mazius, serif; color: var(--rojo); margin-bottom: .12em; }
+.t-day em { font: italic clamp(46px, min(13vw, 7.6svh), 140px)/.95 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.02em; padding: 0 .1em .08em; }
+.t-dress .t__k { font: italic clamp(28px, min(8vw, 4.6svh), 52px)/1 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--rojo); margin-bottom: .12em; }
 .t-dress b { font: 900 clamp(64px, min(21vw, 13svh), 240px)/.82 Sprat, sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: var(--bordo); }
-.t-rsvp em { font: italic clamp(48px, min(14vw, 8svh), 104px)/.95 Mazius, serif; letter-spacing: -.025em; padding: 0 .08em; }
+.t-rsvp em { font: italic clamp(46px, min(13vw, 7.6svh), 100px)/.95 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.015em; padding: 0 .08em; }
 .t-rsvp .t__k { font: 500 13px/1.2 Ronzino, sans-serif; text-transform: uppercase; letter-spacing: .3em; color: var(--rosa); margin-top: .5em; }
 .t-gifts { font: 900 clamp(50px, min(15vw, 9svh), 130px)/.82 Sprat, sans-serif; text-transform: uppercase; letter-spacing: -.005em; color: var(--rojo); }
 .t-close { font: 900 min(calc((100vw - 2 * var(--pad)) / 5.4), 11svh, 170px)/.84 Sprat, sans-serif; text-transform: uppercase; color: var(--hueso); }
@@ -156,7 +154,7 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 .motion .vivero { --m: 0%; -webkit-mask-image: radial-gradient(ellipse at 50% 65%, #000 var(--m), transparent calc(var(--m) + 30%)); mask-image: radial-gradient(ellipse at 50% 65%, #000 var(--m), transparent calc(var(--m) + 30%)); transition: --m 2200ms cubic-bezier(.3, .1, .2, 1); }
 .motion .vivero.is-in { --m: 130%; }
 .place { display: grid; gap: 2px; }
-.place b { font: italic clamp(22px, 3.4svh, 30px)/1.15 Mazius, serif; color: var(--rojo); font-weight: 400; }
+.place b { text-wrap: balance; font: italic clamp(19px, min(5.8vw, 3.2svh), 30px)/1.15 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--rojo); font-weight: 400; }
 .place span { color: var(--suave); font-size: 15px; }
 .count { display: flex; justify-content: center; gap: clamp(16px, 6vw, 44px); padding: clamp(8px, 1.6svh, 16px) clamp(6px, 3vw, 28px); border-block: 1px solid var(--line); }
 .count__u { display: grid; justify-items: center; gap: 4px; min-width: 2.4ch; }
@@ -169,7 +167,7 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 .dress { background: var(--rosa); }
 .dress .icon { color: var(--bordo); }
 .dress .lead { color: var(--bordo); }
-.note { font: italic 20px/1.3 Mazius, serif; color: var(--rojo); max-width: 30ch; }
+.note { font: italic 20px/1.3 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--rojo); max-width: 30ch; }
 .dress .stk--e { --w: clamp(86px, 24vw, 210px); top: max(3svh, 14px); right: clamp(-10px, -1vw, 0px); --d: 200ms; }
 @media (min-width: 1024px) { .vivero { width: min(100%, clamp(250px, 56svh, 630px)); } }
 @media (min-width: 1024px) { .dress .stk--e { top: 22svh; right: 11vw; } }
@@ -234,7 +232,7 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 .sheet::backdrop { background: rgba(42, 10, 16, .55); backdrop-filter: blur(3px); }
 .sheet__in { position: relative; padding: 30px max(18px, var(--pad)) calc(22px + env(safe-area-inset-bottom)); }
 .sheet__in::before { content: ""; position: absolute; top: 10px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
-.sheet__h { font: italic 400 clamp(34px, 9vw, 46px)/1 Mazius, serif; color: var(--bordo); text-align: center; margin-bottom: 16px; }
+.sheet__h { font: italic 400 clamp(34px, 9vw, 46px)/1 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--bordo); text-align: center; margin-bottom: 16px; }
 .sheet__x { position: absolute; top: 12px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--bordo); cursor: pointer; }
 .sheet__x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (hover: hover) { .sheet__x:hover { background: var(--hueso); } }
@@ -251,7 +249,7 @@ h2 { font: 400 var(--h2)/1.05 Mazius, Georgia, serif; letter-spacing: -.015em; t
 @keyframes sheet-fade { from { opacity: 0; } }
 @media (min-width: 700px) { @keyframes sheet-in { from { transform: translateY(28px) scale(.96); opacity: 0; } } }
 .acc { padding: 16px 18px 10px; background: var(--hueso); border: 1px solid var(--line); border-radius: 6px; }
-.acc h3 { font: italic 28px/1.1 Mazius, serif; font-weight: 400; }
+.acc h3 { font: italic 28px/1.1 Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 400; }
 .acc__meta { color: var(--suave); font-size: 15px; margin: 2px 0 6px; }
 .acc__meta.is-pending, .acc__v.is-pending { font-style: italic; color: var(--suave); }
 .acc__row { display: grid; grid-template-columns: 3.6em 1fr auto; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--line); }
